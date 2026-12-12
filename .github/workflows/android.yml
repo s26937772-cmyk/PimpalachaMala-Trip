@@ -1,0 +1,36 @@
+
+name: Build Pimpalacha Mala APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Extract project
+        run: |
+          unzip PimpalachaMala-AndroidProject-CloudBuild.zip
+          
+      - name: Build APK
+        run: |
+          gradle -p PimpalachaMala-AndroidProject/PimpalachaMala assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PimpalachaMala-APK
+          path: PimpalachaMala-AndroidProject/PimpalachaMala/app/build/outputs/apk/debug/*.apk
