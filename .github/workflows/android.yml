@@ -18,13 +18,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Extract project
         run: |
           unzip PimpalachaMala-AndroidProject-CloudBuild.zip
-          
+
       - name: Build APK
         run: |
           gradle -p PimpalachaMala-AndroidProject/PimpalachaMala assembleDebug
@@ -34,3 +39,5 @@ jobs:
         with:
           name: PimpalachaMala-APK
           path: PimpalachaMala-AndroidProject/PimpalachaMala/app/build/outputs/apk/debug/*.apk
+
+
