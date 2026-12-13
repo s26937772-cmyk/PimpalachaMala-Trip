@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Extract project
-        run: unzip PimpalachaMala-Profile-Only-Fix.zip
+        run: unzip TripManager-AndroidProject.zip
 
       - name: Build APK
         run: |
