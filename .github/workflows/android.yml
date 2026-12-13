@@ -1,17 +1,15 @@
 
 
 
-name: Build Pimpalacha Mala APK
+name: Build Trip Manager APK
 
 on:
   workflow_dispatch:
+  push:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -23,26 +21,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK packages
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
       - name: Extract project
-        run: unzip TripManager-AndroidProject.zip
+        run: unzip -o TripManager-AndroidProject.zip
 
       - name: Build APK
-        run: |
-          gradle -p PimpalachaMala-AndroidProject/PimpalachaMala assembleDebug
+        run: gradle -p PimpalachaMala assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PimpalachaMala-APK
-          path: PimpalachaMala-AndroidProject/PimpalachaMala/app/build/outputs/apk/debug/*.apk
-          
+          name: TripManager-APK
+          path: PimpalachaMala/app/build/outputs/apk/debug/*.apk
